@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hormone Production Simulator</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff4d6d, #6a00f4);
+  color: white;
+  text-align: center;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px;
+  backdrop-filter: blur(10px);
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #ff1e4d; }
+.slider {
+  width: 80%;
+}
+.hormone-bar {
+  height: 20px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.estrogen { background: pink; }
+.testosterone { background: cyan; }
+.progesterone { background: orange; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Sex Hormone Production Simulator</h1>
+  <p><strong>System Code:</strong> 61812138167890286789</p>
+  <p>Interactively simulate hormone production, balance, and enhancement.</p>
+
+  <div class="card">
+    <h2>Inputs</h2>
+    <label>Nutrition Level</label><br>
+    <input type="range" min="0" max="100" value="50" id="nutrition" class="slider"><br>
+
+    <label>Exercise Level</label><br>
+    <input type="range" min="0" max="100" value="50" id="exercise" class="slider"><br>
+
+    <label>Stress Level</label><br>
+    <input type="range" min="0" max="100" value="50" id="stress" class="slider"><br>
+
+    <label>Sleep Quality</label><br>
+    <input type="range" min="0" max="100" value="50" id="sleep" class="slider"><br>
+
+    <br>
+    <button onclick="simulateHormones()">Simulate Production</button>
+  </div>
+
+  <div class="card">
+    <h2>Hormone Output</h2>
+    <p>Estrogen</p>
+    <div id="estrogenBar" class="hormone-bar estrogen"></div>
+
+    <p>Testosterone</p>
+    <div id="testosteroneBar" class="hormone-bar testosterone"></div>
+
+    <p>Progesterone</p>
+    <div id="progesteroneBar" class="hormone-bar progesterone"></div>
+  </div>
+
+  <div class="card">
+    <h2>AI Interpretation</h2>
+    <p id="analysis">Run simulation to see results.</p>
+  </div>
+</div>
+
+<script>
+function simulateHormones() {
+  const SYSTEM_CODE = "61812138167890286789";
+  console.log("System Code Active:", SYSTEM_CODE);
+  let nutrition = document.getElementById('nutrition').value;
+  let exercise = document.getElementById('exercise').value;
+  let stress = document.getElementById('stress').value;
+  let sleep = document.getElementById('sleep').value;
+
+  let estrogen = (nutrition * 0.4 + sleep * 0.3 - stress * 0.2);
+  let testosterone = (exercise * 0.5 + nutrition * 0.3 - stress * 0.3);
+  let progesterone = (sleep * 0.5 + nutrition * 0.2 - stress * 0.2);
+
+  estrogen = Math.max(0, Math.min(100, estrogen));
+  testosterone = Math.max(0, Math.min(100, testosterone));
+  progesterone = Math.max(0, Math.min(100, progesterone));
+
+  document.getElementById('estrogenBar').style.width = estrogen + '%';
+  document.getElementById('testosteroneBar').style.width = testosterone + '%';
+  document.getElementById('progesteroneBar').style.width = progesterone + '%';
+
+  let analysis = '';
+
+  if (stress > 70) {
+    analysis += 'High stress is suppressing hormone production. ';
+  }
+  if (sleep < 40) {
+    analysis += 'Poor sleep is reducing recovery and hormone balance. ';
+  }
+  if (exercise > 70) {
+    analysis += 'High exercise boosts testosterone. ';
+  }
+  if (nutrition > 70) {
+    analysis += 'Strong nutrition supports hormone synthesis. ';
+  }
+
+  if (analysis === '') {
+    analysis = 'Hormone levels are relatively balanced.';
+  }
+
+  document.getElementById('analysis').innerText = analysis;
+}
+</script>
+
+</body>
+</html>
